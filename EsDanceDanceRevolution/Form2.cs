@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Media;
+using System.Numerics;
 using System.Windows.Forms;
 
 namespace EsDanceDanceRevolution
@@ -15,14 +17,19 @@ namespace EsDanceDanceRevolution
         int punteggio = 0;
         List<int> prossimi = new List<int>();
         Random rand = new Random();
+        SoundPlayer player = new SoundPlayer();
 
         public Form2()
         {
             InitializeComponent();
+            
         }
 
         private async void Form2_Load(object sender, EventArgs e)
         {
+            player.SoundLocation = "musica.wav.wav";
+            player.PlayLooping();
+
             prossimi.Add(rand.Next(1, 6));
             prossimi.Add(rand.Next(1, 6));
             prossimi.Add(rand.Next(1, 6));
@@ -30,7 +37,6 @@ namespace EsDanceDanceRevolution
             await Task.Delay(2000);
             GeneraNumero();
         }
-
         private void GeneraNumero()
         {
             btnSu.BackColor = Color.LightGray;
