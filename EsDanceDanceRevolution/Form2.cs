@@ -1,22 +1,21 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.DirectoryServices.ActiveDirectory;
 using System.Drawing;
-using System.Text;
 using System.Windows.Forms;
 
 namespace EsDanceDanceRevolution
 {
     public partial class Form2 : Form
     {
-        bool statosu = false;
-        bool statogiu = false;
+        bool statoSu = false;
+        bool statoGiu = false;
         bool statoSx = false;
         bool statoDx = false;
         bool statoRiposo = false;
         int punteggio = 0;
+        List<int> prossimi = new List<int>();
+        Random rand = new Random();
+
         public Form2()
         {
             InitializeComponent();
@@ -24,20 +23,53 @@ namespace EsDanceDanceRevolution
 
         private async void Form2_Load(object sender, EventArgs e)
         {
-            await Task.Delay(2000);
+            prossimi.Add(rand.Next(1, 6));
+            prossimi.Add(rand.Next(1, 6));
+            prossimi.Add(rand.Next(1, 6));
 
+            await Task.Delay(2000);
             GeneraNumero();
         }
 
         private void GeneraNumero()
         {
-            Random rand = new Random();
-            int numero = rand.Next(1, 6);
+            btnSu.BackColor = Color.LightGray;
+            btnGiu.BackColor = Color.LightGray;
+            btnSx.BackColor = Color.LightGray;
+            btnDx.BackColor = Color.LightGray;
+            btnRiposo.BackColor = Color.LightGray;
+
+            statoSu = false;
+            statoGiu = false;
+            statoSx = false;
+            statoDx = false;
+            statoRiposo = false;
+
+            int numero = prossimi[0];
+            prossimi.RemoveAt(0);
+            prossimi.Add(rand.Next(1, 6));
+
+            lblPunteggio.Text = "Punteggio: " + punteggio;
+
+            string testo = "Prossimi:\n";
+            foreach (int n in prossimi)
+            {
+                switch (n)
+                {
+                    case 1: testo += "-> Su\n"; break;
+                    case 2: testo += "-> Sx\n"; break;
+                    case 3: testo += "-> Dx\n"; break;
+                    case 4: testo += "-> Giu\n"; break;
+                    case 5: testo += "-> Riposo\n"; break;
+                }
+            }
+            lblAnteprima.Text = testo;
+
             switch (numero)
             {
                 case 1:
                     btnSu.BackColor = Color.LimeGreen;
-                    statosu = true;
+                    statoSu = true;
                     return;
                 case 2:
                     btnSx.BackColor = Color.Blue;
@@ -49,7 +81,7 @@ namespace EsDanceDanceRevolution
                     return;
                 case 4:
                     btnGiu.BackColor = Color.Red;
-                    statogiu = true;
+                    statoGiu = true;
                     return;
                 case 5:
                     btnRiposo.BackColor = Color.DarkGray;
@@ -67,16 +99,26 @@ namespace EsDanceDanceRevolution
                 statoSx = false;
                 GeneraNumero();
             }
+            else
+            {
+                punteggio--;
+                lblPunteggio.Text = "Punteggio: " + punteggio;
+            }
         }
 
         private void btnSu_Click(object sender, EventArgs e)
         {
-            if (statosu)
+            if (statoSu)
             {
                 punteggio++;
                 btnSu.BackColor = Color.LightGreen;
-                statosu = false;
+                statoSu = false;
                 GeneraNumero();
+            }
+            else
+            {
+                punteggio--;
+                lblPunteggio.Text = "Punteggio: " + punteggio;
             }
         }
 
@@ -89,22 +131,45 @@ namespace EsDanceDanceRevolution
                 statoDx = false;
                 GeneraNumero();
             }
+            else
+            {
+                punteggio--;
+                lblPunteggio.Text = "Punteggio: " + punteggio;
+            }
         }
 
         private void btnGiu_Click(object sender, EventArgs e)
         {
-            if (statogiu)
+            if (statoGiu)
             {
                 punteggio++;
-                btnDx.BackColor = Color.LemonChiffon;
-                statogiu = false;
+                btnGiu.BackColor = Color.LightCoral;
+                statoGiu = false;
                 GeneraNumero();
+            }
+            else
+            {
+                punteggio--;
+                lblPunteggio.Text = "Punteggio: " + punteggio;
             }
         }
 
-        private void button4_Click(object sender, EventArgs e)
+        private void btnRiposo_Click(object sender, EventArgs e)
         {
-
+            if (statoRiposo)
+            {
+                punteggio++;
+                btnRiposo.BackColor = Color.Silver;
+                statoRiposo = false;
+                GeneraNumero();
+            }
+            else
+            {
+                punteggio--;
+                lblPunteggio.Text = "Punteggio: " + punteggio;
+            }
         }
+
+        
     }
 }
